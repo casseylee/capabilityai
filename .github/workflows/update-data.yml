@@ -1,0 +1,46 @@
+# Refreshes the data the site reads: World Bank WDI, World Bank Data360 (IMF, ITU, OECD.AI, Epoch AI,
+# GDIP) and Microsoft's AI diffusion file. Runs on the 5th of each month, by hand (Actions -> Update
+# data -> Run workflow), and when the catalogue, the coverage or a script changes.
+name: Update data
+
+on:
+  schedule:
+    - cron: "0 2 5 * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - data/indicators.json
+      - data/coverage.json
+      - scripts/**
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet pandas numpy
+      - name: Fetch World Bank WDI
+        run: python scripts/fetch_wdi.py || echo "WDI fetch failed; keeping previous values"
+      - name: Fetch World Bank Data360
+        run: python scripts/fetch_data360.py || echo "Data360 fetch failed; keeping previous values"
+      - name: Fetch Microsoft AI diffusion
+        run: python scripts/fetch_diffusion.py || echo "Diffusion fetch failed; keeping previous values"
+      - name: Build series.csv, analysis.json and meta.json
+        run: python scripts/build_series.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || (git commit -m "Update data" && git pull --rebase && git push)

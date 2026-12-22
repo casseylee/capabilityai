@@ -1,0 +1,1090 @@
+{
+"source": "World Bank country classification",
+"economies": {
+"ABW": {
+"name": "Aruba",
+"income": "HIC",
+"region": "Latin America & Caribbean"
+},
+"AFG": {
+"name": "Afghanistan",
+"income": "LIC",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"AGO": {
+"name": "Angola",
+"income": "LMC",
+"region": "Sub-Saharan Africa"
+},
+"ALB": {
+"name": "Albania",
+"income": "UMC",
+"region": "Europe & Central Asia"
+},
+"AND": {
+"name": "Andorra",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"ARE": {
+"name": "United Arab Emirates",
+"income": "HIC",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"ARG": {
+"name": "Argentina",
+"income": "UMC",
+"region": "Latin America & Caribbean"
+},
+"ARM": {
+"name": "Armenia",
+"income": "UMC",
+"region": "Europe & Central Asia"
+},
+"ASM": {
+"name": "American Samoa",
+"income": "HIC",
+"region": "East Asia & Pacific"
+},
+"ATG": {
+"name": "Antigua and Barbuda",
+"income": "HIC",
+"region": "Latin America & Caribbean"
+},
+"AUS": {
+"name": "Australia",
+"income": "HIC",
+"region": "East Asia & Pacific"
+},
+"AUT": {
+"name": "Austria",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"AZE": {
+"name": "Azerbaijan",
+"income": "UMC",
+"region": "Europe & Central Asia"
+},
+"BDI": {
+"name": "Burundi",
+"income": "LIC",
+"region": "Sub-Saharan Africa"
+},
+"BEL": {
+"name": "Belgium",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"BEN": {
+"name": "Benin",
+"income": "LMC",
+"region": "Sub-Saharan Africa"
+},
+"BFA": {
+"name": "Burkina Faso",
+"income": "LIC",
+"region": "Sub-Saharan Africa"
+},
+"BGD": {
+"name": "Bangladesh",
+"income": "LMC",
+"region": "South Asia"
+},
+"BGR": {
+"name": "Bulgaria",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"BHR": {
+"name": "Bahrain",
+"income": "HIC",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"BHS": {
+"name": "Bahamas, The",
+"income": "HIC",
+"region": "Latin America & Caribbean"
+},
+"BIH": {
+"name": "Bosnia and Herzegovina",
+"income": "UMC",
+"region": "Europe & Central Asia"
+},
+"BLR": {
+"name": "Belarus",
+"income": "UMC",
+"region": "Europe & Central Asia"
+},
+"BLZ": {
+"name": "Belize",
+"income": "UMC",
+"region": "Latin America & Caribbean"
+},
+"BMU": {
+"name": "Bermuda",
+"income": "HIC",
+"region": "North America"
+},
+"BOL": {
+"name": "Bolivia",
+"income": "LMC",
+"region": "Latin America & Caribbean"
+},
+"BRA": {
+"name": "Brazil",
+"income": "UMC",
+"region": "Latin America & Caribbean"
+},
+"BRB": {
+"name": "Barbados",
+"income": "HIC",
+"region": "Latin America & Caribbean"
+},
+"BRN": {
+"name": "Brunei Darussalam",
+"income": "HIC",
+"region": "East Asia & Pacific"
+},
+"BTN": {
+"name": "Bhutan",
+"income": "LMC",
+"region": "South Asia"
+},
+"BWA": {
+"name": "Botswana",
+"income": "UMC",
+"region": "Sub-Saharan Africa"
+},
+"CAF": {
+"name": "Central African Republic",
+"income": "LIC",
+"region": "Sub-Saharan Africa"
+},
+"CAN": {
+"name": "Canada",
+"income": "HIC",
+"region": "North America"
+},
+"CHE": {
+"name": "Switzerland",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"CHI": {
+"name": "Channel Islands",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"CHL": {
+"name": "Chile",
+"income": "HIC",
+"region": "Latin America & Caribbean"
+},
+"CHN": {
+"name": "China",
+"income": "UMC",
+"region": "East Asia & Pacific"
+},
+"CIV": {
+"name": "Cote d'Ivoire",
+"income": "LMC",
+"region": "Sub-Saharan Africa"
+},
+"CMR": {
+"name": "Cameroon",
+"income": "LMC",
+"region": "Sub-Saharan Africa"
+},
+"COD": {
+"name": "Congo, Dem. Rep.",
+"income": "LIC",
+"region": "Sub-Saharan Africa"
+},
+"COG": {
+"name": "Congo, Rep.",
+"income": "LMC",
+"region": "Sub-Saharan Africa"
+},
+"COL": {
+"name": "Colombia",
+"income": "UMC",
+"region": "Latin America & Caribbean"
+},
+"COM": {
+"name": "Comoros",
+"income": "LMC",
+"region": "Sub-Saharan Africa"
+},
+"CPV": {
+"name": "Cabo Verde",
+"income": "UMC",
+"region": "Sub-Saharan Africa"
+},
+"CRI": {
+"name": "Costa Rica",
+"income": "HIC",
+"region": "Latin America & Caribbean"
+},
+"CUB": {
+"name": "Cuba",
+"income": "UMC",
+"region": "Latin America & Caribbean"
+},
+"CUW": {
+"name": "Curacao",
+"income": "HIC",
+"region": "Latin America & Caribbean"
+},
+"CYM": {
+"name": "Cayman Islands",
+"income": "HIC",
+"region": "Latin America & Caribbean"
+},
+"CYP": {
+"name": "Cyprus",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"CZE": {
+"name": "Czechia",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"DEU": {
+"name": "Germany",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"DJI": {
+"name": "Djibouti",
+"income": "LMC",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"DMA": {
+"name": "Dominica",
+"income": "UMC",
+"region": "Latin America & Caribbean"
+},
+"DNK": {
+"name": "Denmark",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"DOM": {
+"name": "Dominican Republic",
+"income": "UMC",
+"region": "Latin America & Caribbean"
+},
+"DZA": {
+"name": "Algeria",
+"income": "UMC",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"ECU": {
+"name": "Ecuador",
+"income": "UMC",
+"region": "Latin America & Caribbean"
+},
+"EGY": {
+"name": "Egypt, Arab Rep.",
+"income": "LMC",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"ERI": {
+"name": "Eritrea",
+"income": "LIC",
+"region": "Sub-Saharan Africa"
+},
+"ESP": {
+"name": "Spain",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"EST": {
+"name": "Estonia",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"ETH": {
+"name": "Ethiopia",
+"income": "LIC",
+"region": "Sub-Saharan Africa"
+},
+"FIN": {
+"name": "Finland",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"FJI": {
+"name": "Fiji",
+"income": "UMC",
+"region": "East Asia & Pacific"
+},
+"FRA": {
+"name": "France",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"FRO": {
+"name": "Faroe Islands",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"FSM": {
+"name": "Micronesia, Fed. Sts.",
+"income": "UMC",
+"region": "East Asia & Pacific"
+},
+"GAB": {
+"name": "Gabon",
+"income": "UMC",
+"region": "Sub-Saharan Africa"
+},
+"GBR": {
+"name": "United Kingdom",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"GEO": {
+"name": "Georgia",
+"income": "UMC",
+"region": "Europe & Central Asia"
+},
+"GHA": {
+"name": "Ghana",
+"income": "LMC",
+"region": "Sub-Saharan Africa"
+},
+"GIB": {
+"name": "Gibraltar",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"GIN": {
+"name": "Guinea",
+"income": "LMC",
+"region": "Sub-Saharan Africa"
+},
+"GMB": {
+"name": "Gambia, The",
+"income": "LIC",
+"region": "Sub-Saharan Africa"
+},
+"GNB": {
+"name": "Guinea-Bissau",
+"income": "LIC",
+"region": "Sub-Saharan Africa"
+},
+"GNQ": {
+"name": "Equatorial Guinea",
+"income": "UMC",
+"region": "Sub-Saharan Africa"
+},
+"GRC": {
+"name": "Greece",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"GRD": {
+"name": "Grenada",
+"income": "UMC",
+"region": "Latin America & Caribbean"
+},
+"GRL": {
+"name": "Greenland",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"GTM": {
+"name": "Guatemala",
+"income": "UMC",
+"region": "Latin America & Caribbean"
+},
+"GUM": {
+"name": "Guam",
+"income": "HIC",
+"region": "East Asia & Pacific"
+},
+"GUY": {
+"name": "Guyana",
+"income": "HIC",
+"region": "Latin America & Caribbean"
+},
+"HKG": {
+"name": "Hong Kong SAR, China",
+"income": "HIC",
+"region": "East Asia & Pacific"
+},
+"HND": {
+"name": "Honduras",
+"income": "LMC",
+"region": "Latin America & Caribbean"
+},
+"HRV": {
+"name": "Croatia",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"HTI": {
+"name": "Haiti",
+"income": "LMC",
+"region": "Latin America & Caribbean"
+},
+"HUN": {
+"name": "Hungary",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"IDN": {
+"name": "Indonesia",
+"income": "UMC",
+"region": "East Asia & Pacific"
+},
+"IMN": {
+"name": "Isle of Man",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"IND": {
+"name": "India",
+"income": "LMC",
+"region": "South Asia"
+},
+"IRL": {
+"name": "Ireland",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"IRN": {
+"name": "Iran, Islamic Rep.",
+"income": "UMC",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"IRQ": {
+"name": "Iraq",
+"income": "UMC",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"ISL": {
+"name": "Iceland",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"ISR": {
+"name": "Israel",
+"income": "HIC",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"ITA": {
+"name": "Italy",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"JAM": {
+"name": "Jamaica",
+"income": "UMC",
+"region": "Latin America & Caribbean"
+},
+"JOR": {
+"name": "Jordan",
+"income": "UMC",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"JPN": {
+"name": "Japan",
+"income": "HIC",
+"region": "East Asia & Pacific"
+},
+"KAZ": {
+"name": "Kazakhstan",
+"income": "UMC",
+"region": "Europe & Central Asia"
+},
+"KEN": {
+"name": "Kenya",
+"income": "LMC",
+"region": "Sub-Saharan Africa"
+},
+"KGZ": {
+"name": "Kyrgyz Republic",
+"income": "LMC",
+"region": "Europe & Central Asia"
+},
+"KHM": {
+"name": "Cambodia",
+"income": "LMC",
+"region": "East Asia & Pacific"
+},
+"KIR": {
+"name": "Kiribati",
+"income": "LMC",
+"region": "East Asia & Pacific"
+},
+"KNA": {
+"name": "St. Kitts and Nevis",
+"income": "HIC",
+"region": "Latin America & Caribbean"
+},
+"KOR": {
+"name": "Korea, Rep.",
+"income": "HIC",
+"region": "East Asia & Pacific"
+},
+"KWT": {
+"name": "Kuwait",
+"income": "HIC",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"LAO": {
+"name": "Lao PDR",
+"income": "LMC",
+"region": "East Asia & Pacific"
+},
+"LBN": {
+"name": "Lebanon",
+"income": "LMC",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"LBR": {
+"name": "Liberia",
+"income": "LIC",
+"region": "Sub-Saharan Africa"
+},
+"LBY": {
+"name": "Libya",
+"income": "UMC",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"LCA": {
+"name": "St. Lucia",
+"income": "UMC",
+"region": "Latin America & Caribbean"
+},
+"LIE": {
+"name": "Liechtenstein",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"LKA": {
+"name": "Sri Lanka",
+"income": "UMC",
+"region": "South Asia"
+},
+"LSO": {
+"name": "Lesotho",
+"income": "LMC",
+"region": "Sub-Saharan Africa"
+},
+"LTU": {
+"name": "Lithuania",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"LUX": {
+"name": "Luxembourg",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"LVA": {
+"name": "Latvia",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"MAC": {
+"name": "Macao SAR, China",
+"income": "HIC",
+"region": "East Asia & Pacific"
+},
+"MAF": {
+"name": "St. Martin (French part)",
+"income": "HIC",
+"region": "Latin America & Caribbean"
+},
+"MAR": {
+"name": "Morocco",
+"income": "LMC",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"MCO": {
+"name": "Monaco",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"MDA": {
+"name": "Moldova",
+"income": "UMC",
+"region": "Europe & Central Asia"
+},
+"MDG": {
+"name": "Madagascar",
+"income": "LIC",
+"region": "Sub-Saharan Africa"
+},
+"MDV": {
+"name": "Maldives",
+"income": "UMC",
+"region": "South Asia"
+},
+"MEX": {
+"name": "Mexico",
+"income": "UMC",
+"region": "Latin America & Caribbean"
+},
+"MHL": {
+"name": "Marshall Islands",
+"income": "UMC",
+"region": "East Asia & Pacific"
+},
+"MKD": {
+"name": "North Macedonia",
+"income": "UMC",
+"region": "Europe & Central Asia"
+},
+"MLI": {
+"name": "Mali",
+"income": "LIC",
+"region": "Sub-Saharan Africa"
+},
+"MLT": {
+"name": "Malta",
+"income": "HIC",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"MMR": {
+"name": "Myanmar",
+"income": "LMC",
+"region": "East Asia & Pacific"
+},
+"MNE": {
+"name": "Montenegro",
+"income": "UMC",
+"region": "Europe & Central Asia"
+},
+"MNG": {
+"name": "Mongolia",
+"income": "UMC",
+"region": "East Asia & Pacific"
+},
+"MNP": {
+"name": "Northern Mariana Islands",
+"income": "HIC",
+"region": "East Asia & Pacific"
+},
+"MOZ": {
+"name": "Mozambique",
+"income": "LIC",
+"region": "Sub-Saharan Africa"
+},
+"MRT": {
+"name": "Mauritania",
+"income": "LMC",
+"region": "Sub-Saharan Africa"
+},
+"MUS": {
+"name": "Mauritius",
+"income": "UMC",
+"region": "Sub-Saharan Africa"
+},
+"MWI": {
+"name": "Malawi",
+"income": "LIC",
+"region": "Sub-Saharan Africa"
+},
+"MYS": {
+"name": "Malaysia",
+"income": "UMC",
+"region": "East Asia & Pacific"
+},
+"NAM": {
+"name": "Namibia",
+"income": "LMC",
+"region": "Sub-Saharan Africa"
+},
+"NCL": {
+"name": "New Caledonia",
+"income": "HIC",
+"region": "East Asia & Pacific"
+},
+"NER": {
+"name": "Niger",
+"income": "LIC",
+"region": "Sub-Saharan Africa"
+},
+"NGA": {
+"name": "Nigeria",
+"income": "LMC",
+"region": "Sub-Saharan Africa"
+},
+"NIC": {
+"name": "Nicaragua",
+"income": "LMC",
+"region": "Latin America & Caribbean"
+},
+"NLD": {
+"name": "Netherlands",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"NOR": {
+"name": "Norway",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"NPL": {
+"name": "Nepal",
+"income": "LMC",
+"region": "South Asia"
+},
+"NRU": {
+"name": "Naoero",
+"income": "HIC",
+"region": "East Asia & Pacific"
+},
+"NZL": {
+"name": "New Zealand",
+"income": "HIC",
+"region": "East Asia & Pacific"
+},
+"OMN": {
+"name": "Oman",
+"income": "HIC",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"PAK": {
+"name": "Pakistan",
+"income": "LMC",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"PAN": {
+"name": "Panama",
+"income": "HIC",
+"region": "Latin America & Caribbean"
+},
+"PER": {
+"name": "Peru",
+"income": "UMC",
+"region": "Latin America & Caribbean"
+},
+"PHL": {
+"name": "Philippines",
+"income": "UMC",
+"region": "East Asia & Pacific"
+},
+"PLW": {
+"name": "Palau",
+"income": "HIC",
+"region": "East Asia & Pacific"
+},
+"PNG": {
+"name": "Papua New Guinea",
+"income": "LMC",
+"region": "East Asia & Pacific"
+},
+"POL": {
+"name": "Poland",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"PRI": {
+"name": "Puerto Rico (US)",
+"income": "HIC",
+"region": "Latin America & Caribbean"
+},
+"PRK": {
+"name": "Korea, Dem. People's Rep.",
+"income": "LIC",
+"region": "East Asia & Pacific"
+},
+"PRT": {
+"name": "Portugal",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"PRY": {
+"name": "Paraguay",
+"income": "UMC",
+"region": "Latin America & Caribbean"
+},
+"PSE": {
+"name": "West Bank and Gaza",
+"income": "LMC",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"PYF": {
+"name": "French Polynesia",
+"income": "HIC",
+"region": "East Asia & Pacific"
+},
+"QAT": {
+"name": "Qatar",
+"income": "HIC",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"ROU": {
+"name": "Romania",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"RUS": {
+"name": "Russian Federation",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"RWA": {
+"name": "Rwanda",
+"income": "LIC",
+"region": "Sub-Saharan Africa"
+},
+"SAU": {
+"name": "Saudi Arabia",
+"income": "HIC",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"SDN": {
+"name": "Sudan",
+"income": "LIC",
+"region": "Sub-Saharan Africa"
+},
+"SEN": {
+"name": "Senegal",
+"income": "LMC",
+"region": "Sub-Saharan Africa"
+},
+"SGP": {
+"name": "Singapore",
+"income": "HIC",
+"region": "East Asia & Pacific"
+},
+"SLB": {
+"name": "Solomon Islands",
+"income": "LMC",
+"region": "East Asia & Pacific"
+},
+"SLE": {
+"name": "Sierra Leone",
+"income": "LIC",
+"region": "Sub-Saharan Africa"
+},
+"SLV": {
+"name": "El Salvador",
+"income": "UMC",
+"region": "Latin America & Caribbean"
+},
+"SMR": {
+"name": "San Marino",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"SOM": {
+"name": "Somalia, Fed. Rep.",
+"income": "LIC",
+"region": "Sub-Saharan Africa"
+},
+"SRB": {
+"name": "Serbia",
+"income": "UMC",
+"region": "Europe & Central Asia"
+},
+"SSD": {
+"name": "South Sudan",
+"income": "LIC",
+"region": "Sub-Saharan Africa"
+},
+"STP": {
+"name": "Sao Tome and Principe",
+"income": "LMC",
+"region": "Sub-Saharan Africa"
+},
+"SUR": {
+"name": "Suriname",
+"income": "UMC",
+"region": "Latin America & Caribbean"
+},
+"SVK": {
+"name": "Slovak Republic",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"SVN": {
+"name": "Slovenia",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"SWE": {
+"name": "Sweden",
+"income": "HIC",
+"region": "Europe & Central Asia"
+},
+"SWZ": {
+"name": "Eswatini",
+"income": "LMC",
+"region": "Sub-Saharan Africa"
+},
+"SXM": {
+"name": "Sint Maarten (Dutch part)",
+"income": "HIC",
+"region": "Latin America & Caribbean"
+},
+"SYC": {
+"name": "Seychelles",
+"income": "HIC",
+"region": "Sub-Saharan Africa"
+},
+"SYR": {
+"name": "Syrian Arab Republic",
+"income": "LIC",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"TCA": {
+"name": "Turks and Caicos Islands",
+"income": "HIC",
+"region": "Latin America & Caribbean"
+},
+"TCD": {
+"name": "Chad",
+"income": "LIC",
+"region": "Sub-Saharan Africa"
+},
+"TGO": {
+"name": "Togo",
+"income": "LMC",
+"region": "Sub-Saharan Africa"
+},
+"THA": {
+"name": "Thailand",
+"income": "UMC",
+"region": "East Asia & Pacific"
+},
+"TJK": {
+"name": "Tajikistan",
+"income": "LMC",
+"region": "Europe & Central Asia"
+},
+"TKM": {
+"name": "Turkmenistan",
+"income": "UMC",
+"region": "Europe & Central Asia"
+},
+"TLS": {
+"name": "Timor-Leste",
+"income": "LMC",
+"region": "East Asia & Pacific"
+},
+"TON": {
+"name": "Tonga",
+"income": "UMC",
+"region": "East Asia & Pacific"
+},
+"TTO": {
+"name": "Trinidad and Tobago",
+"income": "HIC",
+"region": "Latin America & Caribbean"
+},
+"TUN": {
+"name": "Tunisia",
+"income": "LMC",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"TUR": {
+"name": "Turkiye",
+"income": "UMC",
+"region": "Europe & Central Asia"
+},
+"TUV": {
+"name": "Tuvalu",
+"income": "UMC",
+"region": "East Asia & Pacific"
+},
+"TZA": {
+"name": "Tanzania",
+"income": "LMC",
+"region": "Sub-Saharan Africa"
+},
+"UGA": {
+"name": "Uganda",
+"income": "LIC",
+"region": "Sub-Saharan Africa"
+},
+"UKR": {
+"name": "Ukraine",
+"income": "UMC",
+"region": "Europe & Central Asia"
+},
+"URY": {
+"name": "Uruguay",
+"income": "HIC",
+"region": "Latin America & Caribbean"
+},
+"USA": {
+"name": "United States",
+"income": "HIC",
+"region": "North America"
+},
+"UZB": {
+"name": "Uzbekistan",
+"income": "LMC",
+"region": "Europe & Central Asia"
+},
+"VCT": {
+"name": "St. Vincent and the Grenadines",
+"income": "UMC",
+"region": "Latin America & Caribbean"
+},
+"VEN": {
+"name": "Venezuela, RB",
+"income": "LMC",
+"region": "Latin America & Caribbean"
+},
+"VGB": {
+"name": "British Virgin Islands",
+"income": "HIC",
+"region": "Latin America & Caribbean"
+},
+"VIR": {
+"name": "Virgin Islands (U.S.)",
+"income": "HIC",
+"region": "Latin America & Caribbean"
+},
+"VNM": {
+"name": "Viet Nam",
+"income": "UMC",
+"region": "East Asia & Pacific"
+},
+"VUT": {
+"name": "Vanuatu",
+"income": "LMC",
+"region": "East Asia & Pacific"
+},
+"WSM": {
+"name": "Samoa",
+"income": "UMC",
+"region": "East Asia & Pacific"
+},
+"XKX": {
+"name": "Kosovo",
+"income": "UMC",
+"region": "Europe & Central Asia"
+},
+"YEM": {
+"name": "Yemen, Rep.",
+"income": "LIC",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"ZAF": {
+"name": "South Africa",
+"income": "UMC",
+"region": "Sub-Saharan Africa"
+},
+"ZMB": {
+"name": "Zambia",
+"income": "LMC",
+"region": "Sub-Saharan Africa"
+},
+"ZWE": {
+"name": "Zimbabwe",
+"income": "LMC",
+"region": "Sub-Saharan Africa"
+}
+}
+}

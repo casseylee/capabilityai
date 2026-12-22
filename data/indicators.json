@@ -1,0 +1,299 @@
+{
+ "_note": "Catalogue of indicators. To add one, add a row. source WDI = World Bank WDI (id is the WDI code). source D360 = World Bank Data360 (db, code, optional filter and scale). source MSFT = Microsoft AI diffusion data on GitHub. source CAI = computed by scripts/build_series.py. agg says how the figures for regions, Asia and the world are made: popw = mean weighted by population aged 15-64 (needs economies with 80% of that population); median = median economy (needs 60% of economies, at least 3); sum = total.",
+ "indicators": [
+  {
+   "id": "ai_use",
+   "label": "People who use generative AI",
+   "unit": "% of people aged 15–64",
+   "freq": "M",
+   "section": "use",
+   "source": "MSFT",
+   "agg": "popw"
+  },
+  {
+   "id": "aipi",
+   "label": "AI Preparedness Index",
+   "unit": "index, 0 to 1",
+   "freq": "A",
+   "section": "readiness",
+   "source": "D360",
+   "origin": "IMF",
+   "db": "IMF_AI",
+   "code": "IMF_AI_AIPI_IX",
+   "agg": "median"
+  },
+  {
+   "id": "aipi_infra",
+   "label": "Preparedness: digital infrastructure",
+   "unit": "index, 0 to 0.25",
+   "freq": "A",
+   "section": "readiness",
+   "source": "D360",
+   "origin": "IMF",
+   "db": "IMF_AI",
+   "code": "IMF_AI_DIG_INF",
+   "agg": "median"
+  },
+  {
+   "id": "aipi_human",
+   "label": "Preparedness: human capital and labour policy",
+   "unit": "index, 0 to 0.25",
+   "freq": "A",
+   "section": "readiness",
+   "source": "D360",
+   "origin": "IMF",
+   "db": "IMF_AI",
+   "code": "IMF_AI_HC_LMP",
+   "agg": "median"
+  },
+  {
+   "id": "aipi_innov",
+   "label": "Preparedness: innovation and economic integration",
+   "unit": "index, 0 to 0.25",
+   "freq": "A",
+   "section": "readiness",
+   "source": "D360",
+   "origin": "IMF",
+   "db": "IMF_AI",
+   "code": "IMF_AI_INNOV_ECON_INT",
+   "agg": "median"
+  },
+  {
+   "id": "aipi_reg",
+   "label": "Preparedness: regulation and ethics",
+   "unit": "index, 0 to 0.25",
+   "freq": "A",
+   "section": "readiness",
+   "source": "D360",
+   "origin": "IMF",
+   "db": "IMF_AI",
+   "code": "IMF_AI_REG_ETH",
+   "agg": "median"
+  },
+  {
+   "id": "gtmi",
+   "label": "GovTech Maturity Index",
+   "unit": "index, 0 to 1",
+   "freq": "A",
+   "section": "readiness",
+   "source": "D360",
+   "origin": "World Bank",
+   "db": "WB_GTMI",
+   "code": "WB_GTMI_GTMI",
+   "agg": "median"
+  },
+  {
+   "id": "EG.ELC.ACCS.ZS",
+   "label": "Access to electricity",
+   "unit": "% of population",
+   "freq": "A",
+   "section": "foundations",
+   "source": "WDI",
+   "agg": "popw"
+  },
+  {
+   "id": "EG.USE.ELEC.KH.PC",
+   "label": "Electricity use per person",
+   "unit": "kWh a year",
+   "freq": "A",
+   "section": "foundations",
+   "source": "WDI",
+   "agg": "popw"
+  },
+  {
+   "id": "IT.NET.USER.ZS",
+   "label": "Internet users",
+   "unit": "% of population",
+   "freq": "A",
+   "section": "foundations",
+   "source": "WDI",
+   "agg": "popw"
+  },
+  {
+   "id": "IT.NET.BBND.P2",
+   "label": "Fixed broadband subscriptions",
+   "unit": "per 100 people",
+   "freq": "A",
+   "section": "foundations",
+   "source": "WDI",
+   "agg": "popw"
+  },
+  {
+   "id": "data_price",
+   "label": "Price of mobile data",
+   "unit": "% of monthly income per person",
+   "freq": "A",
+   "section": "foundations",
+   "source": "D360",
+   "origin": "ITU",
+   "db": "ITU_DH",
+   "code": "PRI_DO_MOB",
+   "filter": {
+    "UNIT_MEASURE": "PT_GNI_PS"
+   },
+   "agg": "median"
+  },
+  {
+   "id": "phone_price",
+   "label": "Price of the cheapest smartphone",
+   "unit": "% of monthly income per person",
+   "freq": "A",
+   "section": "foundations",
+   "source": "D360",
+   "origin": "Global Digital Inclusion Partnership",
+   "db": "GDIP_DVC",
+   "code": "GDIP_DVC_AFRD",
+   "filter": {
+    "UNIT_MEASURE": "PT_GNI_PS",
+    "COMP_BREAKDOWN_1": "SMART"
+   },
+   "scale": 100,
+   "agg": "median",
+   "drop": [
+    "MDV"
+   ],
+   "drop_note": "Maldives is left out: the source gives a price above twice monthly income, which looks like an error."
+  },
+  {
+   "id": "SE.TER.ENRR",
+   "label": "Tertiary enrolment",
+   "unit": "% gross",
+   "freq": "A",
+   "section": "foundations",
+   "source": "WDI",
+   "agg": "median"
+  },
+  {
+   "id": "SE.LPV.PRIM",
+   "label": "Learning poverty",
+   "unit": "% of children at end of primary who cannot read a simple text",
+   "freq": "A",
+   "section": "foundations",
+   "source": "WDI",
+   "agg": "median"
+  },
+  {
+   "id": "ai_pubs",
+   "label": "AI publications",
+   "unit": "papers a year, fractional count",
+   "freq": "A",
+   "section": "making",
+   "source": "D360",
+   "origin": "OECD.AI",
+   "db": "OECD_AI",
+   "code": "OECD_AI_PUBS_TOT",
+   "agg": "sum"
+  },
+  {
+   "id": "ai_pubs_pm",
+   "label": "AI publications per million people",
+   "unit": "papers a year per million people",
+   "freq": "A",
+   "section": "making",
+   "source": "CAI",
+   "agg": "ratio"
+  },
+  {
+   "id": "ai_models",
+   "label": "Notable AI models",
+   "unit": "models a year",
+   "freq": "A",
+   "section": "making",
+   "source": "D360",
+   "origin": "Epoch AI",
+   "db": "EPC_AI",
+   "code": "EPC_AI_NUM_AI_MOD",
+   "agg": "sum"
+  },
+  {
+   "id": "GB.XPD.RSDV.GD.ZS",
+   "label": "Research and development spending",
+   "unit": "% of GDP",
+   "freq": "A",
+   "section": "making",
+   "source": "WDI",
+   "agg": "median"
+  },
+  {
+   "id": "BX.GSR.CCIS.ZS",
+   "label": "ICT service exports",
+   "unit": "% of service exports",
+   "freq": "A",
+   "section": "work",
+   "source": "WDI",
+   "agg": "median"
+  },
+  {
+   "id": "TX.VAL.TECH.MF.ZS",
+   "label": "High-technology exports",
+   "unit": "% of manufactured exports",
+   "freq": "A",
+   "section": "making",
+   "source": "WDI",
+   "agg": "median"
+  },
+  {
+   "id": "NY.GDP.PCAP.PP.KD",
+   "label": "GDP per person",
+   "unit": "2021 international $, PPP",
+   "freq": "A",
+   "section": "work",
+   "source": "WDI",
+   "agg": "popw"
+  },
+  {
+   "id": "SL.GDP.PCAP.EM.KD",
+   "label": "Output per worker",
+   "unit": "2021 international $, PPP",
+   "freq": "A",
+   "section": "work",
+   "source": "WDI",
+   "agg": "popw"
+  },
+  {
+   "id": "SL.AGR.EMPL.ZS",
+   "label": "Jobs in farming",
+   "unit": "% of employment",
+   "freq": "A",
+   "section": "work",
+   "source": "WDI",
+   "agg": "popw"
+  },
+  {
+   "id": "SL.SRV.EMPL.ZS",
+   "label": "Jobs in services",
+   "unit": "% of employment",
+   "freq": "A",
+   "section": "work",
+   "source": "WDI",
+   "agg": "popw"
+  },
+  {
+   "id": "SL.EMP.SELF.ZS",
+   "label": "Self-employment",
+   "unit": "% of employment",
+   "freq": "A",
+   "section": "work",
+   "source": "WDI",
+   "agg": "popw"
+  },
+  {
+   "id": "SP.POP.TOTL",
+   "label": "Population",
+   "unit": "people",
+   "freq": "A",
+   "section": "work",
+   "source": "WDI",
+   "agg": "sum"
+  },
+  {
+   "id": "SP.POP.1564.TO",
+   "label": "Population aged 15–64",
+   "unit": "people",
+   "freq": "A",
+   "section": "work",
+   "source": "WDI",
+   "agg": "sum"
+  }
+ ]
+}

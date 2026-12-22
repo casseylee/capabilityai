@@ -1,0 +1,92 @@
+{
+ "_note": "What the site covers. Regions follow the United Nations M49 definition of Asia, plus Taiwan, which M49 does not list separately. To change the coverage, edit the economies here and run the Update data workflow: the scripts always download every economy in the world, and only this file decides which are shown. benchmarks are single economies outside Asia kept for comparison.",
+ "name": "Asia",
+ "region_code": "ASIA",
+ "world_code": "WLD",
+ "benchmarks": {
+  "USA": "United States"
+ },
+ "regions": [
+  {
+   "code": "R_EAST",
+   "name": "East Asia",
+   "economies": {
+    "CHN": "China",
+    "HKG": "Hong Kong",
+    "MAC": "Macao",
+    "JPN": "Japan",
+    "KOR": "South Korea",
+    "PRK": "North Korea",
+    "MNG": "Mongolia",
+    "TWN": "Taiwan"
+   }
+  },
+  {
+   "code": "R_SEA",
+   "name": "Southeast Asia",
+   "economies": {
+    "BRN": "Brunei",
+    "KHM": "Cambodia",
+    "IDN": "Indonesia",
+    "LAO": "Laos",
+    "MYS": "Malaysia",
+    "MMR": "Myanmar",
+    "PHL": "Philippines",
+    "SGP": "Singapore",
+    "THA": "Thailand",
+    "TLS": "Timor-Leste",
+    "VNM": "Vietnam"
+   }
+  },
+  {
+   "code": "R_SOUTH",
+   "name": "South Asia",
+   "economies": {
+    "AFG": "Afghanistan",
+    "BGD": "Bangladesh",
+    "BTN": "Bhutan",
+    "IND": "India",
+    "IRN": "Iran",
+    "MDV": "Maldives",
+    "NPL": "Nepal",
+    "PAK": "Pakistan",
+    "LKA": "Sri Lanka"
+   }
+  },
+  {
+   "code": "R_CENTRAL",
+   "name": "Central Asia",
+   "economies": {
+    "KAZ": "Kazakhstan",
+    "KGZ": "Kyrgyzstan",
+    "TJK": "Tajikistan",
+    "TKM": "Turkmenistan",
+    "UZB": "Uzbekistan"
+   }
+  },
+  {
+   "code": "R_WEST",
+   "name": "West Asia",
+   "economies": {
+    "ARM": "Armenia",
+    "AZE": "Azerbaijan",
+    "BHR": "Bahrain",
+    "CYP": "Cyprus",
+    "GEO": "Georgia",
+    "IRQ": "Iraq",
+    "ISR": "Israel",
+    "JOR": "Jordan",
+    "KWT": "Kuwait",
+    "LBN": "Lebanon",
+    "OMN": "Oman",
+    "PSE": "Palestine",
+    "QAT": "Qatar",
+    "SAU": "Saudi Arabia",
+    "SYR": "Syria",
+    "TUR": "Türkiye",
+    "ARE": "United Arab Emirates",
+    "YEM": "Yemen"
+   }
+  }
+ ]
+}

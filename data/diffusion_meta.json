@@ -1,0 +1,49 @@
+{
+ "file": "AI_Diffusion_Q22026_Update.csv",
+ "periods": {
+  "2025-06": "H1 2025",
+  "2025-12": "H2 2025",
+  "2026-03": "Q1 2026",
+  "2026-06": "Q2 2026"
+ },
+ "regional": [
+  "AFG",
+  "AGO",
+  "BDI",
+  "BEN",
+  "BFA",
+  "CAF",
+  "CMR",
+  "COD",
+  "COG",
+  "ERI",
+  "ETH",
+  "GHA",
+  "GIN",
+  "GNB",
+  "GUY",
+  "LBR",
+  "MDG",
+  "MLI",
+  "MOZ",
+  "MRT",
+  "MWI",
+  "NER",
+  "NGA",
+  "SDN",
+  "SLE",
+  "SOM",
+  "SSD",
+  "SUR",
+  "TCD",
+  "TGO",
+  "TJK",
+  "TKM",
+  "TZA",
+  "UGA",
+  "VEN"
+ ],
+ "unmatched": [
+  "French Guiana"
+ ]
+}
