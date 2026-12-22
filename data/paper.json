@@ -1,0 +1,867 @@
+{
+ "_note": "Findings and derived figures from the paper named below, entered by hand. The paper itself is not published here. Scores and coefficients are as in the draft; wording is shortened.",
+ "paper": {
+  "author": "Cassey Lee",
+  "title": "AI Adoption in Manufacturing and the Quality of Growth in Asia",
+  "status": "draft, December 2026"
+ },
+ "layers": {
+  "scores": {
+   "ISR": [7.72, 6.75, 10.0, 3.81],
+   "IRL": [8.6, 7.34, 6.59, 4.84],
+   "KOR": [8.92, 8.44, 6.19, 3.71],
+   "FIN": [9.0, 8.27, 6.37, 2.95],
+   "SGP": [8.59, 8.53, 2.6, 6.34],
+   "SWE": [8.9, 7.68, 5.67, 3.61],
+   "CHE": [9.46, 7.15, 4.5, 3.78],
+   "NLD": [9.3, 8.1, 3.22, 4.21],
+   "NOR": [9.05, 8.15, 2.74, 4.86],
+   "BEL": [8.83, 7.27, 4.76, 3.9],
+   "USA": [9.13, 8.14, 4.28, 3.13],
+   "GBR": [9.01, 7.81, 3.58, 4.22],
+   "DNK": [9.55, 7.89, 3.79, 3.12],
+   "DEU": [9.18, 7.69, 4.3, 3.11],
+   "FRA": [9.02, 7.47, 2.86, 4.78],
+   "AUT": [8.23, 7.91, 4.55, 3.41],
+   "ARE": [8.46, 6.54, 1.95, 7.01],
+   "ESP": [8.62, 7.88, 2.54, 4.42],
+   "AUS": [8.65, 8.41, 2.2, 3.95],
+   "CAN": [8.71, 7.46, 3.23, 3.73],
+   "NZL": [8.34, 7.3, 2.12, 4.3],
+   "CZE": [8.53, 6.63, 3.65, 3.01],
+   "JPN": [8.36, 7.04, 4.04, 2.25],
+   "CHN": [8.12, 7.25, 4.49, 1.64],
+   "POL": [7.88, 7.15, 3.24, 3.1],
+   "SVN": [8.4, 6.99, 3.04, 2.9],
+   "PRT": [8.62, 7.03, 2.54, 2.64],
+   "HUN": [8.52, 6.1, 2.5, 3.22],
+   "LTU": [8.22, 7.04, 2.29, 2.43],
+   "ITA": [7.97, 6.95, 2.01, 3.02],
+   "GRC": [8.36, 7.42, 1.81, 2.08],
+   "SAU": [8.12, 7.21, 1.0, 2.94],
+   "SVK": [8.17, 5.38, 2.65, 2.61],
+   "CHL": [7.62, 7.38, 0.98, 2.27],
+   "TUR": [7.32, 7.18, 1.88, 1.74],
+   "CRI": [6.78, 5.32, 1.81, 2.85],
+   "MYS": [7.11, 5.49, 1.88, 2.18],
+   "IND": [4.09, 5.11, 5.51, 1.76],
+   "COL": [5.91, 5.6, 1.47, 2.45],
+   "KAZ": [6.94, 5.59, 1.22, 1.59],
+   "VNM": [6.97, 4.87, 0.83, 2.65],
+   "UZB": [7.24, 5.93, 1.1, 0.72],
+   "THA": [6.7, 5.59, 1.0, 1.24],
+   "PHL": [4.61, 5.4, 1.99, 2.01],
+   "MNG": [6.47, 5.32, 0.47, 1.67],
+   "MEX": [6.18, 4.98, 0.76, 2.01],
+   "IDN": [5.55, 5.3, 1.24, 1.41],
+   "PAK": [3.49, 3.19, 4.77, 1.14],
+   "KGZ": [6.01, 4.3, 1.21, 0.95],
+   "BGD": [4.32, 3.8, 1.76, 0.78],
+   "LKA": [4.49, 3.75, 1.51, 0.73],
+   "NPL": [3.5, 3.26, 1.01, 1.42],
+   "KHM": [4.92, 3.09, 0.56, 0.57],
+   "LAO": [4.34, 2.59, 0.39, 0.78],
+   "MMR": [3.23, 2.41, 0.25, 1.0],
+   "PNG": [1.34, 1.97, 0.06, 0.77]
+  },
+  "ols": {
+   "F>R": {
+    "b": 0.98,
+    "t": 18.1,
+    "r2": 0.83,
+    "n": 69
+   },
+   "R>C": {
+    "b": 0.48,
+    "t": 5.9,
+    "r2": 0.34,
+    "n": 69
+   },
+   "R>D": {
+    "b": 0.85,
+    "t": 8.3,
+    "r2": 0.56,
+    "n": 57
+   },
+   "C>D|R": {
+    "b": -0.03,
+    "t": -0.2,
+    "r2": 0.56,
+    "n": 56
+   },
+   "g>D": {
+    "b": 0.94,
+    "t": 10.4,
+    "r2": 0.667
+   },
+   "F>D|g": {
+    "b": -0.24,
+    "t": -0.9,
+    "r2": 0.672
+   },
+   "R>D|g": {
+    "b": 0.06,
+    "t": 0.3,
+    "r2": 0.668
+   },
+   "C>D|g": {
+    "b": 0.05,
+    "t": 0.5,
+    "r2": 0.668
+   }
+  },
+  "nca": {
+   "F>R": {
+    "raw": 0.34,
+    "net": 0.15,
+    "p": 0.074
+   },
+   "F>C": {
+    "raw": 0.42,
+    "net": 0.37,
+    "p": 0.273
+   },
+   "F>D": {
+    "raw": 0.61,
+    "net": 0.09,
+    "p": 0.903
+   },
+   "R>C": {
+    "raw": 0.46,
+    "net": 0.5,
+    "p": 0.054
+   },
+   "R>D": {
+    "raw": 0.53,
+    "net": 0.1,
+    "p": 0.892
+   },
+   "C>D": {
+    "raw": 0.14,
+    "net": 0.07,
+    "p": 0.824
+   }
+  }
+ },
+ "adoption": [
+  [
+   "KOR",
+   "5.7%",
+   "9.2%",
+   "2024",
+   "Firm reports using AI",
+   "Statistics Korea, analysed by KRIVET"
+  ],
+  [
+   "SGP",
+   "8.9%",
+   "14.5% of SMEs; 62.5% of larger firms",
+   "2024",
+   "Firm has adopted AI",
+   "IMDA, Singapore Digital Economy Report 2025"
+  ],
+  [
+   "CHN",
+   null,
+   "More than 30% of large industrial firms",
+   "2026",
+   "Not defined",
+   "Ministry of Industry and Information Technology, press briefing, 7 July 2026"
+  ],
+  [
+   "JPN",
+   null,
+   "49.7%",
+   "2024",
+   "Firm uses generative AI; other AI is not counted",
+   "Ministry of Internal Affairs and Communications, 2025 White Paper"
+  ],
+  [
+   "MYS",
+   null,
+   "70.9%",
+   "2024–25",
+   "At least one of six technologies: chatbots, image or voice recognition, AI agents, machine learning, process automation, AI-driven robots",
+   "World Bank Enterprise Survey, AI module, weighted"
+  ],
+  [
+   "JOR",
+   null,
+   "23.9%",
+   "2024–25",
+   "At least one of six technologies: chatbots, image or voice recognition, AI agents, machine learning, process automation, AI-driven robots",
+   "World Bank Enterprise Survey, AI module, weighted"
+  ],
+  [
+   "IND",
+   null,
+   "23.4%",
+   "2024–25",
+   "At least one of six technologies: chatbots, image or voice recognition, AI agents, machine learning, process automation, AI-driven robots",
+   "World Bank Enterprise Survey, AI module, weighted"
+  ],
+  [
+   "THA",
+   null,
+   "9.3%",
+   "2024–25",
+   "At least one of six technologies: chatbots, image or voice recognition, AI agents, machine learning, process automation, AI-driven robots",
+   "World Bank Enterprise Survey, AI module, weighted"
+  ],
+  [
+   "SWE",
+   "32.9%",
+   null,
+   "2025",
+   "At least one of eight technologies, from text mining to autonomous robots; firms with 10 or more workers",
+   "Eurostat, isoc_eb_ain2"
+  ],
+  [
+   "AUT",
+   "32.5%",
+   null,
+   "2025",
+   "At least one of eight technologies, from text mining to autonomous robots; firms with 10 or more workers",
+   "Eurostat, isoc_eb_ain2"
+  ],
+  [
+   "NLD",
+   "28.6%",
+   null,
+   "2025",
+   "At least one of eight technologies, from text mining to autonomous robots; firms with 10 or more workers",
+   "Eurostat, isoc_eb_ain2"
+  ],
+  [
+   "DEU",
+   "24.4%",
+   null,
+   "2025",
+   "At least one of eight technologies, from text mining to autonomous robots; firms with 10 or more workers",
+   "Eurostat, isoc_eb_ain2"
+  ],
+  [
+   "FRA",
+   "16.9%",
+   null,
+   "2025",
+   "At least one of eight technologies, from text mining to autonomous robots; firms with 10 or more workers",
+   "Eurostat, isoc_eb_ain2"
+  ],
+  [
+   "USA",
+   null,
+   "19.8%",
+   "May 2026",
+   "Used AI in any business function in the past two weeks",
+   "US Census Bureau, Business Trends and Outlook Survey"
+  ],
+  [
+   "USA",
+   null,
+   "41.4%",
+   "2024–25",
+   "At least one of six technologies: chatbots, image or voice recognition, AI agents, machine learning, process automation, AI-driven robots",
+   "World Bank Enterprise Survey, AI module, weighted"
+  ],
+  [
+   "AUS",
+   null,
+   "About 12%",
+   "2024–25",
+   "Used AI at work during the financial year",
+   "Australian Bureau of Statistics"
+  ]
+ ],
+ "firms": {
+  "economies": [
+   "IND",
+   "JOR",
+   "KEN",
+   "MYS",
+   "MEX",
+   "NGA",
+   "THA",
+   "USA"
+  ],
+  "samples": {
+   "IND": 1355,
+   "JOR": 358,
+   "KEN": 360,
+   "MYS": 180,
+   "MEX": 603,
+   "NGA": 777,
+   "THA": 360,
+   "USA": 392,
+   "Total": 4385
+  },
+  "predictors": [
+   "Uses text or WhatsApp messaging",
+   "Most workers use computers",
+   "Introduced a new product or service",
+   "Spent on R&D",
+   "Management above country median",
+   "Has a loan or line of credit",
+   "Has a bank account",
+   "Labour productivity (log)",
+   "Exporter"
+  ],
+  "models": {
+   "all": [
+    [
+     [3.4, 15.2, 0],
+     [23.2, 5.3, 3],
+     [-8.8, 16.0, 0],
+     [44.7, 14.0, 3],
+     [-9.5, 11.2, 0],
+     [28.7, 8.6, 3],
+     [8.9, 4.3, 2],
+     [0.4, 11.1, 0]
+    ],
+    [
+     [45.4, 13.5, 3],
+     [48.9, 17.7, 3],
+     [45.2, 7.7, 3],
+     [24.0, 10.4, 2],
+     [46.2, 10.6, 3],
+     [20.9, 7.3, 3],
+     [25.5, 11.8, 2],
+     [17.3, 10.6, 0]
+    ],
+    [
+     [-15.9, 7.1, 2],
+     [31.6, 13.0, 2],
+     [7.1, 9.7, 0],
+     [16.7, 8.8, 1],
+     [25.4, 9.0, 3],
+     [9.3, 7.2, 0],
+     [27.4, 8.7, 3],
+     [-4.8, 17.6, 0]
+    ],
+    [
+     [53.0, 14.1, 3],
+     [10.7, 9.6, 0],
+     [14.8, 19.0, 0],
+     [23.8, 8.2, 3],
+     [5.2, 12.7, 0],
+     [4.9, 9.3, 0],
+     [39.2, 15.1, 2],
+     [29.5, 14.1, 2]
+    ],
+    [
+     [0.5, 11.5, 0],
+     [26.7, 16.8, 0],
+     [22.6, 12.9, 1],
+     [-12.4, 15.5, 0],
+     [29.0, 15.0, 1],
+     [-4.5, 10.1, 0],
+     [30.5, 9.1, 3],
+     [21.3, 17.7, 0]
+    ],
+    [
+     [17.3, 10.5, 0],
+     [11.0, 10.0, 0],
+     [2.4, 8.4, 0],
+     [5.6, 9.8, 0],
+     [8.3, 6.2, 0],
+     [-6.3, 7.3, 0],
+     [-0.7, 4.6, 0],
+     [5.3, 10.9, 0]
+    ],
+    [
+     [19.1, 6.7, 3],
+     [21.5, 5.7, 3],
+     [-3.9, 19.8, 0],
+     [7.6, 22.9, 0],
+     [10.2, 6.3, 0],
+     [-4.4, 11.2, 0],
+     [10.4, 2.4, 3],
+     [-6.0, 27.0, 0]
+    ],
+    [
+     [-0.6, 4.4, 0],
+     [1.0, 5.0, 0],
+     [0.3, 3.1, 0],
+     [-1.7, 2.9, 0],
+     [1.8, 5.1, 0],
+     [1.0, 1.9, 0],
+     [1.9, 2.0, 0],
+     [0.3, 5.2, 0]
+    ],
+    [
+     [-9.0, 9.0, 0],
+     [21.2, 12.5, 1],
+     [6.4, 11.8, 0],
+     [8.6, 9.8, 0],
+     [31.0, 16.2, 1],
+     [19.3, 12.0, 0],
+     [19.8, 9.3, 2],
+     [32.7, 13.7, 2]
+    ]
+   ],
+   "manufacturing": [
+    [
+     [-23.5, 20.8, 0],
+     [28.0, 8.2, 3],
+     [11.9, 18.7, 0],
+     [65.1, 12.5, 3],
+     [18.5, 13.2, 0],
+     [18.9, 14.2, 0],
+     [5.2, 4.4, 0],
+     [12.7, 23.2, 0]
+    ],
+    [
+     [-7.2, 13.6, 0],
+     [67.3, 11.4, 3],
+     [53.7, 17.4, 3],
+     [28.0, 19.1, 0],
+     [44.3, 18.6, 2],
+     [10.7, 15.2, 0],
+     [-0.5, 7.0, 0],
+     [49.9, 14.9, 3]
+    ],
+    [
+     [-15.6, 8.1, 1],
+     [14.1, 17.9, 0],
+     [22.9, 23.6, 0],
+     [-4.2, 21.3, 0],
+     [40.2, 17.4, 2],
+     [23.8, 11.9, 2],
+     [7.3, 7.3, 0],
+     [51.2, 16.2, 3]
+    ],
+    [
+     [52.9, 14.2, 3],
+     [26.6, 15.0, 1],
+     [58.5, 14.1, 3],
+     [11.9, 23.5, 0],
+     [10.8, 18.1, 0],
+     [-7.3, 12.1, 0],
+     [13.6, 11.3, 0],
+     [47.3, 17.9, 3]
+    ],
+    [
+     [22.7, 10.1, 2],
+     [11.9, 26.0, 0],
+     [39.4, 19.1, 2],
+     [7.4, 22.9, 0],
+     [48.7, 17.8, 3],
+     [7.0, 18.6, 0],
+     [5.4, 8.6, 0],
+     [20.0, 14.1, 0]
+    ],
+    [
+     [5.5, 10.5, 0],
+     [16.5, 17.0, 0],
+     [16.4, 17.8, 0],
+     [28.0, 19.6, 0],
+     [26.2, 13.2, 2],
+     [0.8, 13.5, 0],
+     [5.6, 4.7, 0],
+     [6.8, 19.5, 0]
+    ],
+    [
+     [19.9, 6.2, 3],
+     [21.4, 10.9, 1],
+     [-27.7, 21.8, 0],
+     [20.4, 33.3, 0],
+     [-6.5, 26.6, 0],
+     [-13.9, 17.0, 0],
+     [7.4, 2.6, 3],
+     [-49.0, 18.5, 3]
+    ],
+    [
+     [-8.1, 4.8, 1],
+     [-8.3, 5.5, 0],
+     [1.9, 6.3, 0],
+     [-2.0, 8.2, 0],
+     [8.0, 8.6, 0],
+     [-1.7, 3.8, 0],
+     [1.5, 1.5, 0],
+     [30.3, 9.7, 3]
+    ],
+    [
+     [-14.8, 6.7, 2],
+     [37.0, 13.2, 3],
+     [-3.5, 19.4, 0],
+     [-14.4, 21.8, 0],
+     [24.3, 20.1, 0],
+     [-13.0, 16.3, 0],
+     [23.5, 10.2, 2],
+     [4.5, 24.9, 0]
+    ]
+   ],
+   "sme": [
+    [
+     [-23.4, 21.0, 0],
+     [27.8, 8.4, 3],
+     [18.8, 19.6, 0],
+     [62.0, 14.5, 3],
+     [15.2, 14.1, 0],
+     [16.6, 14.3, 0],
+     [7.1, 3.5, 2],
+     [7.9, 24.1, 0]
+    ],
+    [
+     [-9.1, 13.8, 0],
+     [67.6, 11.6, 3],
+     [69.0, 14.4, 3],
+     [36.3, 21.9, 0],
+     [40.7, 24.0, 1],
+     [19.1, 16.6, 0],
+     [2.9, 8.0, 0],
+     [48.3, 17.0, 3]
+    ],
+    [
+     [-9.9, 12.7, 0],
+     [16.3, 18.3, 0],
+     [23.1, 26.1, 0],
+     [-1.6, 24.5, 0],
+     [31.7, 24.9, 0],
+     [27.2, 12.1, 2],
+     [8.7, 7.5, 0],
+     [52.6, 18.9, 3]
+    ],
+    [
+     [55.3, 14.6, 3],
+     [26.5, 15.9, 1],
+     [58.0, 15.4, 3],
+     [14.3, 27.6, 0],
+     [-16.3, 13.5, 0],
+     [-8.2, 12.3, 0],
+     [21.0, 20.2, 0],
+     [42.2, 21.0, 2]
+    ],
+    [
+     [18.4, 11.2, 0],
+     [14.1, 27.6, 0],
+     [44.3, 21.3, 2],
+     [23.3, 29.3, 0],
+     [63.5, 22.0, 3],
+     [7.5, 19.3, 0],
+     [5.1, 8.7, 0],
+     [27.1, 17.4, 0]
+    ],
+    [
+     [11.0, 11.3, 0],
+     [17.3, 17.6, 0],
+     [16.6, 19.8, 0],
+     [19.5, 24.4, 0],
+     [21.1, 15.1, 0],
+     [2.6, 14.0, 0],
+     [0.6, 4.7, 0],
+     [-1.3, 19.9, 0]
+    ],
+    [
+     [20.4, 6.2, 3],
+     [21.1, 11.1, 1],
+     [-8.9, 29.4, 0],
+     [28.3, 35.8, 0],
+     [-10.7, 27.1, 0],
+     [-16.5, 17.0, 0],
+     [4.9, 2.5, 2],
+     [-53.5, 18.9, 3]
+    ],
+    [
+     [-7.9, 4.9, 0],
+     [-9.5, 5.3, 1],
+     [4.7, 7.2, 0],
+     [-10.3, 11.9, 0],
+     [6.1, 8.8, 0],
+     [-2.7, 4.1, 0],
+     [-0.3, 1.4, 0],
+     [33.2, 10.3, 3]
+    ],
+    [
+     [-14.5, 8.9, 0],
+     [39.5, 13.6, 3],
+     [2.3, 24.4, 0],
+     [-26.3, 24.1, 0],
+     [-4.9, 17.1, 0],
+     [-11.3, 16.9, 0],
+     [18.9, 15.5, 0],
+     [6.9, 26.0, 0]
+    ]
+   ],
+   "large": [
+    [
+     [-24.2, 33.9, 0],
+     null,
+     [-73.1, 10.6, 3],
+     [86.7, 10.3, 3],
+     [-8.4, 24.4, 0],
+     [41.4, 28.5, 0],
+     [-4.9, 20.3, 0],
+     [31.2, 24.2, 0]
+    ],
+    [
+     [65.4, 18.8, 3],
+     null,
+     [-33.4, 13.4, 2],
+     [5.0, 30.5, 0],
+     [47.2, 14.5, 3],
+     [-81.0, 10.2, 3],
+     [-28.3, 9.7, 3],
+     [24.7, 16.0, 0]
+    ],
+    [
+     [-52.8, 16.3, 3],
+     [-49.9, 24.1, 1],
+     [16.3, 21.2, 0],
+     [-29.3, 29.0, 0],
+     [59.3, 12.6, 3],
+     [-29.1, 35.7, 0],
+     [-0.4, 21.6, 0],
+     [13.7, 9.2, 0]
+    ],
+    [
+     [18.2, 24.0, 0],
+     [42.1, 24.1, 0],
+     [59.4, 18.7, 3],
+     [5.9, 31.8, 0],
+     [3.9, 23.5, 0],
+     [10.4, 22.7, 0],
+     [-15.9, 15.5, 0],
+     [45.7, 19.4, 2]
+    ],
+    [
+     [43.0, 22.5, 1],
+     [-20.6, 42.6, 0],
+     [16.0, 19.1, 0],
+     [-36.0, 25.4, 0],
+     [-6.7, 25.7, 0],
+     [5.6, 31.4, 0],
+     [-2.2, 18.0, 0],
+     [-16.6, 13.2, 0]
+    ],
+    [
+     [-49.1, 19.0, 2],
+     [-5.1, 41.3, 0],
+     [10.1, 20.0, 0],
+     [52.7, 26.4, 1],
+     [7.4, 29.9, 0],
+     [-36.0, 33.7, 0],
+     [38.0, 12.4, 3],
+     [-6.4, 12.5, 0]
+    ],
+    [
+     [-57.0, 26.2, 2],
+     null,
+     [-78.3, 9.7, 3],
+     [-33.2, 21.6, 0],
+     [-36.3, 11.6, 3],
+     [-31.5, 19.3, 0],
+     null,
+     null
+    ],
+    [
+     [-21.7, 25.4, 0],
+     [27.6, 16.0, 0],
+     [-10.9, 4.9, 2],
+     [8.9, 18.5, 0],
+     [11.8, 22.8, 0],
+     [-10.3, 7.5, 0],
+     [6.7, 10.1, 0],
+     [-2.7, 6.4, 0]
+    ],
+    [
+     [-14.0, 18.3, 0],
+     [-40.8, 38.4, 0],
+     [-12.2, 21.2, 0],
+     [-9.5, 29.9, 0],
+     [23.7, 19.1, 0],
+     [-32.1, 28.9, 0],
+     [25.2, 12.7, 1],
+     [-4.9, 13.1, 0]
+    ]
+   ]
+  }
+ },
+ "services": {
+  "inputs": {
+   "BRN": [2.5, 7.6],
+   "KHM": [9.7, 1.3],
+   "VNM": [16.4, 1.9],
+   "THA": [14.3, 7.8],
+   "TWN": [16.4, 6.0],
+   "BGD": [22.3, 1.4],
+   "IDN": [21.0, 3.1],
+   "PAK": [23.8, 1.3],
+   "LAO": [19.6, 6.1],
+   "IND": [22.7, 4.6],
+   "MYS": [25.3, 4.7],
+   "LKA": [27.8, 2.7],
+   "JPN": [31.4, 6.8],
+   "KOR": [36.0, 6.8],
+   "CHN": [48.1, 2.3]
+  },
+  "groups": [
+   "Distribution",
+   "Transport and logistics",
+   "Finance and real estate",
+   "Business services",
+   "Other services"
+  ],
+  "domestic": {
+   "BRN": [20.4, 22.8, 14.3, 9.9, 32.6],
+   "KHM": [35.0, 22.9, 20.4, 6.0, 15.7],
+   "VNM": [28.7, 21.2, 28.7, 10.8, 10.5],
+   "THA": [61.4, 3.5, 12.9, 14.8, 7.4],
+   "TWN": [46.3, 8.9, 17.2, 13.5, 14.1],
+   "BGD": [23.6, 18.9, 25.5, 9.2, 22.8],
+   "IDN": [49.1, 18.3, 11.9, 9.1, 11.6],
+   "PAK": [41.4, 15.4, 12.3, 17.9, 13.1],
+   "LAO": [55.9, 12.8, 13.3, 15.5, 2.5],
+   "IND": [34.3, 14.8, 34.9, 8.2, 7.9],
+   "MYS": [58.8, 11.6, 15.0, 8.4, 6.2],
+   "LKA": [51.0, 23.7, 16.3, 3.6, 5.4],
+   "JPN": [30.5, 15.8, 14.1, 18.4, 21.1],
+   "KOR": [24.2, 16.6, 14.8, 23.9, 20.5],
+   "CHN": [26.3, 19.1, 17.9, 22.6, 14.2]
+  },
+  "imported": {
+   "BRN": [63.4, 8.5, 2.0, 9.0, 17.1],
+   "KHM": [12.5, 48.9, 0.7, 6.0, 31.9],
+   "VNM": [3.7, 38.2, 7.8, 38.6, 11.7],
+   "THA": [34.1, 28.2, 8.1, 23.3, 6.3],
+   "TWN": [59.3, 16.4, 5.1, 15.1, 4.0],
+   "BGD": [30.5, 43.2, 2.6, 16.8, 6.8],
+   "IDN": [34.2, 20.1, 8.0, 24.9, 12.7],
+   "PAK": [33.4, 25.9, 2.3, 15.9, 22.5],
+   "LAO": [68.3, 10.5, 1.4, 4.4, 15.4],
+   "IND": [34.4, 27.2, 6.2, 20.3, 11.9],
+   "MYS": [35.5, 30.0, 4.2, 18.9, 11.4],
+   "LKA": [12.4, 52.2, 4.6, 19.4, 11.4],
+   "JPN": [46.7, 16.2, 7.8, 24.3, 5.1],
+   "KOR": [31.7, 28.2, 5.7, 26.1, 8.3],
+   "CHN": [34.4, 31.3, 6.0, 16.3, 12.1]
+  }
+ },
+ "impacts": [
+  [
+   "Tasks",
+   "Noy and Zhang (2023)",
+   "United States; professional writing",
+   "Writers with ChatGPT finished about 40% faster, and quality rose about 18%.",
+   "Experiment"
+  ],
+  [
+   "Tasks",
+   "Brynjolfsson and others (2025)",
+   "United States; customer support",
+   "Agents resolved about 14% more issues an hour; novices gained about 34%, experienced staff little.",
+   "Staggered rollout"
+  ],
+  [
+   "Tasks",
+   "Peng and others (2023)",
+   "International; software",
+   "Developers finished a set task 55.8% faster. Later code quality was not measured.",
+   "Experiment"
+  ],
+  [
+   "Tasks",
+   "Daniotti and others (2026)",
+   "Six countries including China and India; open-source software",
+   "Output rose for senior developers, with no significant gain for beginners.",
+   "Panel"
+  ],
+  [
+   "Firms",
+   "Wang, Sun and Xu (2023)",
+   "China; 938 listed manufacturers",
+   "AI raised total factor productivity, partly through innovation and better use of skilled staff.",
+   "Panel"
+  ],
+  [
+   "Firms",
+   "Hong, Zhong and Um (2026)",
+   "China; 426 manufacturers",
+   "AI improved operations, but firms that pushed too many new directions at once gained less.",
+   "Survey"
+  ],
+  [
+   "Firms",
+   "Dubey and others (2020)",
+   "India; manufacturers",
+   "AI-based analytics went with better operations, depending on managers and market conditions.",
+   "Survey"
+  ],
+  [
+   "Firms",
+   "Inui, Kim and Kwon (2026)",
+   "Japan; manufacturing and services",
+   "Productivity dipped at first and rose later. Larger, more productive firms gained most.",
+   "Panel"
+  ],
+  [
+   "Work",
+   "OECD and Korea Labor Institute (2025)",
+   "South Korea; manufacturing and services",
+   "Exposure to older kinds of AI went with slower growth in permanent jobs in manufacturing. Most adopters changed tasks and did not cut teams.",
+   "Survey and records"
+  ],
+  [
+   "Work",
+   "Milanez (2023)",
+   "Japan and seven other OECD countries; manufacturing and finance",
+   "AI usually changed tasks before it removed jobs. Training and consulting workers helped.",
+   "Case studies"
+  ],
+  [
+   "Work",
+   "Humlum and Vestergaard (2025)",
+   "Denmark; exposed office jobs",
+   "Use spread fast, yet pay and hours had not changed two years after ChatGPT.",
+   "Linked records"
+  ]
+ ],
+ "policy": [
+  [
+   "Productive use",
+   "Build management, R&D, data and finance in firms, with extension services and shared testing sites. Subsidising tools alone may raise reported use without deeper change."
+  ],
+  [
+   "Services linked to factories",
+   "Open and competitive markets for logistics, software, engineering and other business services. Many factories may gain more from suppliers that use AI than from their own."
+  ],
+  [
+   "Small firms",
+   "Support in stages, from diagnosis and low-cost tools to integration. Vouchers work best when tied to a plan."
+  ],
+  [
+   "Inclusion",
+   "Portable training, a voice for workers, and protection of early careers, because gains lean towards large firms and experienced workers."
+  ],
+  [
+   "Resilience",
+   "Cybersecurity, open standards and a choice of cloud suppliers, to limit new dependence on vendors."
+  ],
+  [
+   "Environment",
+   "Point support at saving energy and materials, and require data centres to disclose energy use."
+  ],
+  [
+   "Evidence",
+   "Survey firms in the same way across countries, by business function, and evaluate support programmes."
+  ]
+ ],
+ "policy_groups": [
+  [
+   "South Korea and Singapore",
+   "Strong foundations and readiness, yet few manufacturers use AI. Deepen use, above all in small firms."
+  ],
+  [
+   "China and Japan",
+   "Strong at making AI. Spread its use beyond large and listed firms, and protect older, non-regular and early-career workers."
+  ],
+  [
+   "Malaysia and Thailand",
+   "Management, R&D, exporting and finance matter most. Upgrade management and link AI to export competitiveness."
+  ],
+  [
+   "Lower-income Southeast and South Asia",
+   "Strengthen connections and skills, and use low-cost routes such as mobile apps in the meantime."
+  ]
+ ]
+}

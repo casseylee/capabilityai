@@ -119,6 +119,15 @@
    "agg": "popw"
   },
   {
+   "id": "IT.NET.SECR.P6",
+   "label": "Secure internet servers",
+   "unit": "per million people",
+   "freq": "A",
+   "section": "foundations",
+   "source": "WDI",
+   "agg": "median"
+  },
+  {
    "id": "data_price",
    "label": "Price of mobile data",
    "unit": "% of monthly income per person",
@@ -220,6 +229,15 @@
    "unit": "% of service exports",
    "freq": "A",
    "section": "work",
+   "source": "WDI",
+   "agg": "median"
+  },
+  {
+   "id": "NV.IND.MANF.ZS",
+   "label": "Manufacturing",
+   "unit": "% of GDP",
+   "freq": "A",
+   "section": "manufacturing",
    "source": "WDI",
    "agg": "median"
   },

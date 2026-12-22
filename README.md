@@ -16,6 +16,7 @@ step, refreshed by GitHub Actions.
 | `data/coverage.json` | **Which economies the site covers, by region.** Edit this to change the coverage. |
 | `data/indicators.json` | Catalogue of indicators. **Add a row here to add an indicator.** |
 | `data/policy.json` | Laws, strategies and alliances, written by hand. |
+| `data/paper.json` | Findings and derived figures from Cassey Lee's draft paper on AI in Asian manufacturing, entered by hand. The paper itself is not in this repository. |
 | `data/series.csv`, `analysis.json`, `meta.json` | What the site reads. Rebuilt by the workflow; do not edit. |
 | `data/*_series.csv`, `economies.json`, `diffusion_meta.json` | What each fetch script writes. |
 | `scripts/fetch_*.py`, `scripts/build_series.py` | Download the sources and build the files above. |
@@ -24,7 +25,8 @@ step, refreshed by GitHub Actions.
 ## Changing the coverage
 
 The scripts download every economy in the world; `data/coverage.json` decides which are shown. Add or remove
-economies or regions there and commit. The site's wording about Asia is in `js/sections/` and `index.html`.
+economies or regions there and commit. `benchmarks` are the comparison economies outside Asia: they appear only when a
+reader adds them, and never count in Asian rankings or averages. The site's wording about Asia is in `js/sections/` and `index.html`.
 
 ## Adding an indicator
 

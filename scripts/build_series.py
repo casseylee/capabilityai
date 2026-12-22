@@ -1,6 +1,6 @@
 """Merge the source files, keep the economies in data/coverage.json, and write what the site reads:
   data/series.csv     every series (economies shown, benchmarks, regional and world figures)
-  data/analysis.json  AI use fitted on income across all measured economies in the world
+  data/analysis.json  AI use fitted on income, and the four-layer scores and tests, across all measured economies
   data/meta.json      last refresh and latest period of each indicator"""
 import json
 from datetime import datetime, timezone
@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 import numpy as np
 import pandas as pd
 
-from common import COLS, DATA
+from common import COLS, DATA, economies
 
 
 def group_series(how, d, members, w):
@@ -30,6 +30,64 @@ def group_series(how, d, members, w):
     return (full.mul(ww, axis=1).sum(axis=1) / got)[ok]
 
 
+def ols(y, xs):
+    """Least squares with a constant. Returns the constant, slopes, their t-statistics and R squared."""
+    X = np.column_stack([np.ones(len(y)), *xs])
+    b, *_ = np.linalg.lstsq(X, y, rcond=None)
+    e = y - X @ b
+    se = np.sqrt(np.diag(np.linalg.inv(X.T @ X)) * (e @ e) / (len(y) - X.shape[1]))
+    return b, b / se, 1 - (e @ e) / ((y - y.mean()) ** 2).sum()
+
+
+def ceiling(x, y):
+    """Necessary condition analysis: share of the scatter's area that is empty above a stepped ceiling line."""
+    o = np.lexsort((-y, x))
+    top = np.maximum.accumulate(y[o])
+    return ((top[-1] - top[:-1]) * np.diff(x[o])).sum() / (np.ptp(x) * np.ptp(y))
+
+
+def scaled(s, log=False):
+    """0 to 10 between the 2nd and 98th percentile of all economies."""
+    s = np.log(s.clip(lower=1e-3)) if log else s
+    lo, hi = s.quantile(0.02), s.quantile(0.98)
+    return (10 * (s - lo) / (hi - lo)).clip(0, 10)
+
+
+def layers(latest, regional, shown, countries):
+    """The four layers of the paper in data/paper.json, rebuilt from sources that can be updated every month,
+    and its tests rerun on every economy with data. F foundations, R readiness, C capabilities, D diffusion."""
+    g = np.log(latest("NY.GDP.PCAP.PP.KD", "2015"))
+    parts = {
+        "F": [scaled(latest("IT.NET.USER.ZS", "2015")), scaled(latest("IT.NET.BBND.P2", "2015")), scaled(latest("IT.NET.SECR.P6", "2015"), log=True)],
+        "R": [latest("aipi", "2015") * 10, scaled(latest("SE.TER.ENRR", "2015"))],
+        "C": [scaled(latest("GB.XPD.RSDV.GD.ZS", "2015")), scaled(latest("BX.GSR.CCIS.ZS", "2015"))],
+        "D": [latest("ai_use", "2015").drop(regional, errors="ignore") / 10]}
+    L = pd.DataFrame({k: pd.concat(v, axis=1).mean(axis=1, skipna=False) for k, v in parts.items()} | {"g": g})
+    L = L[L.index.isin(countries)]
+
+    tests = {}
+    for y, xs in [("R", "F"), ("C", "R"), ("D", "F"), ("D", "R"), ("D", "C"), ("C", "F"), ("D", "CR"), ("D", "g"), ("C", "g"),
+                  ("D", "Fg"), ("D", "Rg"), ("D", "Cg"), ("C", "Rg")]:
+        z = L[[y, *xs]].dropna()
+        b, t, r2 = ols(z[y].values, [z[x].values for x in xs])
+        tests[f"{xs[0]}>{y}" + (f"|{xs[1]}" if len(xs) > 1 else "")] = {
+            "a": round(float(b[0]), 3), "b": round(float(b[1]), 3), "t": round(float(t[1]), 1), "r2": round(float(r2), 3), "n": len(z)}
+
+    rng, nca = np.random.default_rng(1), {}
+    for x, y in ["FR", "FC", "FD", "RC", "RD", "CD"]:
+        z = L[[x, y, "g"]].dropna()
+        net = []
+        for v in (x, y):
+            b, a = np.polyfit(z.g, z[v], 1)
+            net.append((z[v] - a - b * z.g).values)
+        d = ceiling(*net)
+        p = np.mean([ceiling(net[0], rng.permutation(net[1])) >= d for _ in range(3000)])
+        nca[f"{x}>{y}"] = {"raw": round(float(ceiling(z[x].values, z[y].values)), 2), "net": round(float(d), 2), "p": round(float(p), 3), "n": len(z)}
+
+    S = L[L.index.isin(shown)][["F", "R", "C", "D"]].dropna(how="all")
+    return {"scores": {k: [None if np.isnan(v) else round(float(v), 2) for v in r] for k, r in zip(S.index, S.values)}, "ols": tests, "nca": nca}
+
+
 def main():
     cat = json.loads((DATA / "indicators.json").read_text())["indicators"]
     cov = json.loads((DATA / "coverage.json").read_text())
@@ -38,8 +96,8 @@ def main():
                     ["wdi_series.csv", "d360_series.csv", "diffusion_series.csv"]], ignore_index=True)[COLS]
     df["value"] = df["value"].astype(float)
 
-    def latest(i):
-        return df[df.indicator == i].sort_values("period").groupby("geo").value.last()
+    def latest(i, since=""):
+        return df[(df.indicator == i) & (df.period >= since)].sort_values("period").groupby("geo").value.last()
 
     groups = {r["code"]: list(r["economies"]) for r in cov["regions"]}
     groups[cov["region_code"]] = [c for g in groups.values() for c in g]
@@ -81,7 +139,8 @@ def main():
     res = {g: round(float(v), 2) for g, v in zip(ids, yy - fit) if g in shown}
     (DATA / "analysis.json").write_text(json.dumps({"use_income": {
         "period": per, "a": round(float(a), 4), "b": round(float(b), 4), "r2": round(float(r2), 3), "n": len(ids),
-        "residuals": dict(sorted(res.items(), key=lambda t: -t[1]))}}, indent=1))
+        "residuals": dict(sorted(res.items(), key=lambda t: -t[1]))},
+        "layers": layers(latest, dif["regional"], shown, set(economies()))}, indent=1))
 
     df = df[df.geo.isin(shown | set(groups))].sort_values(["indicator", "geo", "period"])
     df["value"] = df["value"].map(lambda v: float(f"{v:.7g}"))

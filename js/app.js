@@ -2,17 +2,19 @@
 import { card, lineChart, barChart, scatter, groupedBars, empty, fmt } from "./charts.js";
 
 import home from "./sections/home.js";
+import layers from "./sections/layers.js";
 import use from "./sections/use.js";
 import foundations from "./sections/foundations.js";
 import readiness from "./sections/readiness.js";
 import making from "./sections/making.js";
+import manufacturing from "./sections/manufacturing.js";
 import work from "./sections/work.js";
 import economies from "./sections/economies.js";
 import policy from "./sections/policy.js";
 import methods from "./sections/methods.js";
 import download from "./sections/download.js";
 
-const SECTIONS = [home, use, foundations, readiness, making, work, economies, policy, methods, download];
+const SECTIONS = [home, layers, foundations, readiness, use, making, manufacturing, work, economies, policy, methods, download];
 const TITLE = "CapabilityAI: AI and Development Observatory";
 
 function xOf(period, freq) {
@@ -30,12 +32,13 @@ async function getJSON(path, fallback) {
 }
 
 async function load() {
-  const [cat, cov, meta, dif, analysis, csv] = await Promise.all([
+  const [cat, cov, meta, dif, analysis, paper, csv] = await Promise.all([
     getJSON("data/indicators.json", { indicators: [] }),
     getJSON("data/coverage.json", { regions: [], benchmarks: {} }),
     getJSON("data/meta.json", null),
     getJSON("data/diffusion_meta.json", { periods: {}, regional: [] }),
     getJSON("data/analysis.json", {}),
+    getJSON("data/paper.json", null),
     fetch("data/series.csv", { cache: "no-cache" }).then(r => r.ok ? r.text() : "").catch(() => ""),
   ]);
   const byKey = new Map();
@@ -45,7 +48,7 @@ async function load() {
     byKey.get(k).push({ x: xOf(r.period, r.freq), label: r.freq === "M" ? (dif.periods[r.period] || r.period) : r.period, value: +r.value });
   }
   for (const arr of byKey.values()) arr.sort((a, b) => a.x - b.x);
-  return { cat, cov, meta, dif, analysis, byKey, ind: Object.fromEntries(cat.indicators.map(s => [s.id, s])) };
+  return { cat, cov, meta, dif, analysis, paper, byKey, ind: Object.fromEntries(cat.indicators.map(s => [s.id, s])) };
 }
 
 const file = t => t.replace(/<[^>]+>/g, "").replace(/\W+/g, "_");
@@ -57,11 +60,16 @@ function makeCtx(D) {
   const ctx = {
     ...D, regionOf,
     all: Object.keys(regionOf),
+    others: Object.keys(cov.benchmarks), // comparison economies outside Asia
     regions: cov.regions.map(r => r.code),
     ASIA: cov.region_code, WORLD: cov.world_code,
     region: null, // region highlighted across the site; null = none
+    compare: false, // whether charts also show the comparison economies
+    get shown() { return ctx.compare ? [...ctx.all, ...ctx.others] : ctx.all; },
+    on: g => !!regionOf[g] && (!ctx.region || regionOf[g] === ctx.region), // drawn in colour
+    place: g => regionOf[g] ? names[regionOf[g]] : "Outside " + cov.name,
     name: g => names[g] || g,
-    link: g => `<a href="#economies/${g}">${names[g]}</a>`,
+    link: g => regionOf[g] ? `<a href="#economies/${g}">${names[g]}</a>` : names[g] || g,
     get: (id, g) => D.byKey.get(id + "|" + g) || [],
     latest: (id, g) => (D.byKey.get(id + "|" + g) || []).at(-1) || null,
     // Latest value unless it is more than `years` older than the newest one for that indicator.
@@ -69,15 +77,15 @@ function makeCtx(D) {
       const p = ctx.latest(id, g), top = parseInt(D.meta?.latest_period[id]);
       return p && (!top || p.x >= top - years) ? p : null;
     },
-    the: g => (["ARE", "PHL", "MDV", "USA"].includes(g) ? "the " : "") + names[g],
+    the: g => (["ARE", "PHL", "MDV", "USA", "GBR", "NLD"].includes(g) ? "the " : "") + names[g],
     estimated: g => D.dif.regional.includes(g),
     sourceNote: ids => {
       const s = [...new Set(ids.map(i => D.ind[i]).filter(Boolean).map(i => i.source === "D360" ? (i.origin === "World Bank" ? "World Bank Data360" : `${i.origin}, via World Bank Data360`) : i.source === "CAI" ? "CapabilityAI, from OECD.AI and World Bank data" : SRC[i.source]))];
       return s.length ? "Source: " + s.join("; ") + "." : "";
     },
     // Latest values of one indicator for the economies shown, largest first; values over ten years old are dropped.
-    ranking(id, { skipEstimated = false } = {}) {
-      return ctx.all.filter(g => !(skipEstimated && ctx.estimated(g))).map(g => ({ g, p: ctx.recent(id, g, 10) })).filter(d => d.p).sort((a, b) => b.p.value - a.p.value);
+    ranking(id, { skipEstimated = false, among = ctx.all } = {}) {
+      return among.filter(g => !(skipEstimated && ctx.estimated(g))).map(g => ({ g, p: ctx.recent(id, g, 10) })).filter(d => d.p).sort((a, b) => b.p.value - a.p.value);
     },
     // Line chart: one indicator over several geographies.
     line(parent, { title, id, geos, subtitle, note = "", from, zero, wide }) {
@@ -88,11 +96,11 @@ function makeCtx(D) {
     },
     // Ranking of every economy shown, latest value; the highlighted region is in colour.
     bars(parent, { title, id, note = "", asc = false, skipEstimated = false }) {
-      const s = D.ind[id], rows = ctx.ranking(id, { skipEstimated });
+      const s = D.ind[id], rows = ctx.ranking(id, { skipEstimated, among: ctx.shown });
       if (asc) rows.reverse();
       const yrs = rows.map(r => r.p.label).sort(), span = yrs[0] === yrs.at(-1) ? yrs[0] : `latest year, ${yrs[0]} to ${yrs.at(-1)}`;
       const c = card(parent, { title, subtitle: `${s.unit}; ${span}`, note: [note, ctx.sourceNote([id])].filter(Boolean).join(" ") });
-      barChart(c, rows.map(({ g, p }) => ({ name: ctx.name(g), value: p.value, highlight: !ctx.region || ctx.regionOf[g] === ctx.region, extra: `<div class="tu">${p.label} · ${ctx.name(ctx.regionOf[g])}</div>` })), { unit: s.unit, file: file(title) });
+      barChart(c, rows.map(({ g, p }) => ({ name: ctx.name(g), value: p.value, highlight: ctx.on(g), extra: `<div class="tu">${p.label} · ${ctx.place(g)}</div>` })), { unit: s.unit, file: file(title) });
       return c;
     },
     card, lineChart, barChart, scatter, groupedBars, empty, fmt,
@@ -103,6 +111,10 @@ function makeCtx(D) {
     d.className = "pick"; d.setAttribute("role", "group"); d.setAttribute("aria-label", "Highlight a region");
     d.innerHTML = `<span>Highlight</span>` + [[null, "All " + cov.name], ...cov.regions.map(r => [r.code, r.name])].map(([k, n]) => `<button type="button" data-r="${k || ""}" aria-pressed="${ctx.region === k}">${n}</button>`).join("");
     d.querySelectorAll("button").forEach(b => b.onclick = () => { ctx.region = b.dataset.r || null; redraw(); });
+    const l = document.createElement("label");
+    l.innerHTML = `<input type="checkbox"${ctx.compare ? " checked" : ""}> Add ${ctx.others.length} countries outside ${cov.name}, in grey`;
+    l.firstChild.onchange = e => { ctx.compare = e.target.checked; redraw(); };
+    d.append(l);
     return d;
   };
   return ctx;

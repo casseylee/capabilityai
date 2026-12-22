@@ -12,7 +12,7 @@ export default {
         <div>
           <h2>Who in Asia can use, adapt and make AI?</h2>
           <p class="lede">Artificial intelligence will help development only where people can reach it, have the skills to use it, and can shape it to local needs. This observatory tracks those capabilities across ${ctx.all.length} Asian economies.</p>
-          <p class="chips"><a class="chip" href="#use">Who uses AI</a><a class="chip" href="#economies">Pick an economy</a><a class="chip" href="#policy">Laws and strategies</a><a class="chip" href="#data">Download the data</a></p>
+          <p class="chips"><a class="chip" href="#use">Who uses AI</a><a class="chip" href="#layers">What drives AI use</a><a class="chip" href="#manufacturing">AI in factories</a><a class="chip" href="#economies">Pick an economy</a><a class="chip" href="#policy">Laws and strategies</a><a class="chip" href="#data">Download the data</a></p>
         </div>
         <div id="hero"></div>
       </section>
@@ -47,6 +47,11 @@ export default {
     if (dear.length) F.push(["Reach", `Mobile data costs more than 2% of income in ${dear.length} economies`, `That is the UN's line for affordable internet. ${ctx.name(dear[0].g)} is the furthest from it, at ${fmt(dear[0].p.value)}%.`, "foundations"]);
     const off = ctx.all.map(g => (100 - (v("IT.NET.USER.ZS", g) ?? 100)) / 100 * (v("SP.POP.TOTL", g) || 0)).reduce((a, b) => a + b, 0);
     if (off) F.push(["Offline", `About ${fmt(off)} people in Asia do not use the internet`, "AI tools that need a connection cannot reach them.", "foundations"]);
+    const ly = ctx.analysis.layers;
+    if (ly && ctx.paper) {
+      if (Math.abs(ly.ols["C>D|R"].t) < 2) F.push(["Two paths", "Making AI and using AI are different things", "With skills and institutions counted, economies that build more AI do not use it more. From research by Cassey Lee, rerun here each month.", "layers"]);
+      F.push(["Factories", "In South Korea 5.7% of manufacturers use AI, against 9.2% of all firms", "The country has some of the strongest digital foundations in the world. From research by Cassey Lee, 2024 data.", "manufacturing"]);
+    }
     main.querySelector("#f").innerHTML = F.map(([k, h, b, s]) => `<a class="card finding" href="#${s}"><span class="kicker">${k}</span><h3>${h}</h3><p>${b}</p></a>`).join("") || `<p class="empty">Findings appear once the first data refresh has run.</p>`;
 
     // Regions by step, shaded by thirds of the range in each column (darker = stronger).
