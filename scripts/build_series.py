@@ -46,6 +46,21 @@ def ceiling(x, y):
     return ((top[-1] - top[:-1]) * np.diff(x[o])).sum() / (np.ptp(x) * np.ptp(y))
 
 
+def necessary(L):
+    """Necessary condition analysis of each pair of layers, net of income, with a permutation p-value."""
+    rng, out = np.random.default_rng(1), {}
+    for x, y in ["FR", "FC", "FD", "RC", "RD", "CD"]:
+        z = L[[x, y, "g"]].dropna()
+        net = []
+        for v in (x, y):
+            b, a = np.polyfit(z.g, z[v], 1)
+            net.append((z[v] - a - b * z.g).values)
+        d = ceiling(*net)
+        p = np.mean([ceiling(net[0], rng.permutation(net[1])) >= d for _ in range(3000)])
+        out[f"{x}>{y}"] = {"raw": round(float(ceiling(z[x].values, z[y].values)), 2), "net": round(float(d), 2), "p": round(float(p), 3), "n": len(z)}
+    return out
+
+
 def scaled(s, log=False):
     """0 to 10 between the 2nd and 98th percentile of all economies."""
     s = np.log(s.clip(lower=1e-3)) if log else s
@@ -73,19 +88,14 @@ def layers(latest, regional, shown, countries):
         tests[f"{xs[0]}>{y}" + (f"|{xs[1]}" if len(xs) > 1 else "")] = {
             "a": round(float(b[0]), 3), "b": round(float(b[1]), 3), "t": round(float(t[1]), 1), "r2": round(float(r2), 3), "n": len(z)}
 
-    rng, nca = np.random.default_rng(1), {}
-    for x, y in ["FR", "FC", "FD", "RC", "RD", "CD"]:
-        z = L[[x, y, "g"]].dropna()
-        net = []
-        for v in (x, y):
-            b, a = np.polyfit(z.g, z[v], 1)
-            net.append((z[v] - a - b * z.g).values)
-        d = ceiling(*net)
-        p = np.mean([ceiling(net[0], rng.permutation(net[1])) >= d for _ in range(3000)])
-        nca[f"{x}>{y}"] = {"raw": round(float(ceiling(z[x].values, z[y].values)), 2), "net": round(float(d), 2), "p": round(float(p), 3), "n": len(z)}
+    # The paper's own scores, limited to the economies it lists with all four layers.
+    common = json.loads((DATA / "paper.json").read_text())["layers"]["scores"]
+    C = pd.DataFrame.from_dict(common, orient="index", columns=list("FRCD"))
+    C["g"] = g
 
     S = L[L.index.isin(shown)][["F", "R", "C", "D"]].dropna(how="all")
-    return {"scores": {k: [None if np.isnan(v) else round(float(v), 2) for v in r] for k, r in zip(S.index, S.values)}, "ols": tests, "nca": nca}
+    return {"scores": {k: [None if np.isnan(v) else round(float(v), 2) for v in r] for k, r in zip(S.index, S.values)}, "ols": tests,
+            "nca": necessary(L), "nca_common": necessary(C)}
 
 
 def main():

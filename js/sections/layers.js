@@ -10,7 +10,7 @@ export default {
     const { fmt, paper } = ctx, live = ctx.analysis.layers;
     if (!paper || !live) { main.innerHTML = `<p class="empty">The layer scores could not be loaded.</p>`; return; }
     const cite = `${paper.paper.author}, “${paper.paper.title}”, ${paper.paper.status}`;
-    const o = live.ols, n = live.nca, pn = paper.layers.nca, po = paper.layers.ols;
+    const o = live.ols, n = live.nca, nc = live.nca_common, pn = paper.layers.nca, po = paper.layers.ols;
     const pct = v => Math.round(100 * v) + "%", sig = t => Math.abs(t) >= 2;
 
     main.innerHTML = `<h2 class="h">Four layers of AI development</h2>
@@ -20,13 +20,14 @@ export default {
       <div class="findings">
         <div class="card finding"><span class="kicker">Income</span><h3>Income explains ${pct(po["g>D"].r2)} of the differences in AI use in the paper, and ${pct(o["g>D"].r2)} in this site's wider data</h3><p>Once income is counted, ${["F>D|g", "R>D|g", "C>D|g"].some(k => sig(o[k].t)) ? "the paper finds that no other layer adds" : "neither foundations, readiness nor capabilities adds"} anything clear.</p></div>
         <div class="card finding"><span class="kicker">Two paths</span><h3>Making AI and using AI are different things</h3><p>With readiness counted, capabilities ${sig(o["C>D|R"].t) ? "do not predict use in the paper, though they do in the site's data" : "do not predict use, in the paper or in the site's data"}. People can take up AI without a domestic AI industry.</p></div>
-        <div class="card finding"><span class="kicker">Building</span><h3>Readiness goes with the ability to make AI, beyond what income explains</h3><p>The paper finds that readiness is needed first (p = ${pn["R>C"].p}). In the wider data the link ${sig(o["R>C|g"].t) ? "holds after income" : "is not clear after income"}, ${n["R>C"].p < 0.1 ? "and so does the stricter test that it is a precondition" : `but the stricter test that it is a precondition does not (p = ${n["R>C"].p})`}.</p></div>
+        <div class="card finding"><span class="kicker">Building</span><h3>Readiness may limit who can make AI, but the evidence is only suggestive</h3><p>Is readiness a precondition for capabilities, whatever the income? The answer depends on the sample: p = ${pn["R>C"].p} in the paper, ${n["R>C"].p} in the open data and ${nc["R>C"].p.toFixed(2)} on the ${nc["R>C"].n} economies the paper lists. A few economies at the edge of the data decide it.</p></div>
       </div>
       <h2 class="h">Where each economy stands</h2>
       <div data-picker></div>
       <div class="controls"><label>Scores <select id="src"><option value="live">From open data, updated monthly</option><option value="paper">From the paper, December 2026</option></select></label></div>
       <div class="grid"><div id="sc" class="wide"></div></div><div class="card scroll panel" id="t"></div>
       <h2 class="h">The tests, side by side</h2><div class="card scroll" id="x"></div>
+      <h2 class="h">Is one layer a precondition for the next?</h2><div class="card scroll" id="y"></div>
       <div class="card prose panel"><h3>How to read this</h3>
         <p>Each layer is scored from 0 to 10. The paper combines the ITU's ICT Development Index, internet users, broadband and secure servers for foundations; the IMF's preparedness index, the Oxford government AI readiness index and tertiary enrolment for readiness; and research spending and ICT service exports for capabilities. Diffusion is Microsoft's estimate of AI use divided by ten.</p>
         <p>The open-data version leaves out the ITU and Oxford indices, which cannot be fetched automatically, and covers more economies. Its scales also differ, so compare the direction and strength of a link between the two columns and not the size of the slope.</p>
@@ -55,15 +56,17 @@ export default {
 
     const cell = r => r ? `<td class="nw">${r.b.toFixed(2)} <span class="muted">(t = ${r.t})</span></td>` : `<td class="muted">not tested</td>`, nn = r => `<td class="nw">${r?.n ?? "–"}</td>`;
     const row = (label, k) => `<tr><td class="wrapok">${label}</td>${cell(po[k])}${nn(po[k])}${cell(o[k])}${nn(o[k])}</tr>`;
-    const nrow = k => { const f = r => `<td class="nw">${r.net.toFixed(2)} <span class="muted">(p ${r.p < 0.001 ? "below 0.001" : "= " + r.p})</span></td>`; return `<tr><td class="wrapok">${L[k[0]][0]} before ${L[k[2]][0].toLowerCase()}</td>${f(pn[k])}<td>–</td>${f(n[k])}${nn(n[k])}</tr>`; };
+    const nrow = k => { const f = r => `<td class="nw">${r.net.toFixed(2)} <span class="muted">(p ${r.p < 0.001 ? "below 0.001" : "= " + r.p})</span></td>`; return `<tr><td class="wrapok">${L[k[0]][0]} before ${L[k[2]][0].toLowerCase()}</td>${f(pn[k])}${f(n[k])}${f(nc[k])}</tr>`; };
     const head = t => `<tr><th colspan="5" scope="colgroup">${t}</th></tr>`;
     main.querySelector("#x").innerHTML = `<table><thead><tr><th>Test</th><th>Paper</th><th>Economies</th><th>Open data, this month</th><th>Economies</th></tr></thead><tbody>
       ${head("Does a higher score in one layer go with a higher score in the next? (slope)")}
       ${row("Foundations and readiness", "F>R")}${row("Readiness and capabilities", "R>C")}${row("Readiness and diffusion", "R>D")}${row("Capabilities and diffusion, with readiness counted", "C>D|R")}
       ${head("Does it still, once income per person is counted? (slope)")}
       ${row("Income and diffusion", "g>D")}${row("Foundations and diffusion", "F>D|g")}${row("Readiness and diffusion", "R>D|g")}${row("Capabilities and diffusion", "C>D|g")}${row("Readiness and capabilities", "R>C|g")}
-      ${head("Is one layer a precondition for the next, net of income? (effect size, 0 to 1)")}
-      ${["F>R", "F>C", "F>D", "R>C", "R>D", "C>D"].map(nrow).join("")}</tbody></table>
-      <p class="note">A t-statistic beyond about 2 in either direction, or a p-value under 0.05, means the link is unlikely to be chance. The last block is a necessary condition analysis: it asks how empty the corner is where the first layer is low and the second is high. An effect under 0.1 is trivial, up to 0.3 small, up to 0.5 medium. The paper does not state the number of economies for some tests.</p>`;
+      </tbody></table>
+      <p class="note">A t-statistic beyond about 2 in either direction means the link is unlikely to be chance. The paper does not state the number of economies for some tests.</p>`;
+    const rng = `${Math.min(...Object.values(n).map(r => r.n))}–${Math.max(...Object.values(n).map(r => r.n))}`;
+    main.querySelector("#y").innerHTML = `<table><thead><tr><th>Precondition</th><th>Paper<br><span class="muted">wider samples, 56–69 economies</span></th><th>Open data, this month<br><span class="muted">${rng} economies</span></th><th>Paper's scores, listed economies only<br><span class="muted">${nc["R>C"].n} economies</span></th></tr></thead><tbody>${["R>C", "F>R", "F>C", "F>D", "R>D", "C>D"].map(nrow).join("")}</tbody></table>
+      <p class="note">Effect sizes from 0 to 1, net of income, from a necessary condition analysis: it asks how empty the corner is where the first layer is low and the second is high. Under 0.1 is trivial, up to 0.3 small, up to 0.5 medium. A p-value under 0.05 means the result is unlikely to be chance. The three columns differ in sample: the paper used every economy available for each pair, the open data use other sources and more economies, and the last column keeps only the economies the paper lists with all four layers. The ceiling rests on a few economies at the edge, so results can change when those drop out.</p>`;
   },
 };
